@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: stg_customer
+    description: "Cleaned and standardised customer data from the raw source."
+    columns:
+      - name: customer_id
+        description: "Unique identifier for each customer"
+        tests:
+        - not_null
+        - unique
+      - name: customer_name
+        description: "Name of each customer"
+      - name: market_segment
+        description: "Market segment assigned to the customer."
+      - name: account_balance
+        description: "Account balance of each customer"
+  - name: stg_orders
+    description: "Cleaned and standardised order data."
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: "Customers who pleaced that order"
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customer')
+                field: customer_id
+      - name: order_status
+        description: "Order status of each order"
+      - name: order_date
+        description: "Date on which the order was placed"
+      - name: total_price
+        description: "Total price of each order"
+        tests:
+          - positive_value
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments: 
+                min_value: 0
+                strictly: true
+  - name: stg_lineitem
+    description: "Cleaned and standardised order line item data."
+    data_tests:
+      - dbt_expectations.expect_column_pair_values_A_to_be_greater_than_B:
+          arguments: 
+            column_A: extended_price
+            column_B: discount
+            or_equal: true
+    columns:
+      - name: order_id
+        description: "Associated order identifier."
+        tests:
+          - not_null
+          - relationships:
+                arguments: 
+                  to: ref('stg_orders')
+                  field: order_id
+  - name: stg_supplier
+    description: "Cleaned and standardised supplier master data."
+    columns:
+      - name: supplier_id
+        description: "Unique identifier for each supplier."
+        tests:
+          - not_null
+          - unique
+
+      - name: supplier_name
+        description: "Name of the supplier."
+
+  - name: stg_part
+    description: "Cleaned and standardised part master data."
+    columns:
+      - name: part_id
+        description: "Unique identifier for each part."
+        tests:
+          - not_null
+          - unique
+
+      - name: part_name
+        description: "Name of the part."
+
+      - name: retail_price
+        description: "Retail price of the part."
+
+      - name: nation_id
+        description: "Nation associated with the supplier."
+          
+          
+          
+          

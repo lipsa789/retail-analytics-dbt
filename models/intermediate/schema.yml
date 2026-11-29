@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_order_line_items
+    description: "Intermediate model combining order and line item data."
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments: 
+            combination_of_columns:
+              - order_id
+              - line_number
+    
+        

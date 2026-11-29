@@ -38,5 +38,15 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   my_new_project:
     # Applies to all files under models/example/
-    example:
+    staging:
+      +schema: STAGING
+      +materialized: view
+      +tags: ["staging"]
+    intermediate:
+      +schema: INTERMEDIATE
       +materialized: table
+      +tags: ["intermediate"]
+    marts:
+      +schema: marts
+      +materialized: table
+      +tags: ["marts"]

@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: retail_raw
+    database: RETAIL_DW
+    schema: RAW
+    description: "Raw retail data copied from Snowflake TPC-H sample dataset"
+
+    tables:
+      - name: customer
+      - name: orders
+      - name: lineitem
+      - name: part
+      - name: supplier
