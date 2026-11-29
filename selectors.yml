@@ -1,0 +1,16 @@
+selectors:
+  - name: staging_models
+    description: "Run all staging models"
+    definition:
+      method: tag
+      value: staging
+  - name: intermediate_models
+    description: "Run all intermediate models"
+    definition:
+      method: tag
+      value: intermediate
+  - name: mart_models
+    description: "Run all mart models"
+    definition:
+      method: tag
+      value: marts

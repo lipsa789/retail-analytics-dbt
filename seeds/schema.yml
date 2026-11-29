@@ -1,0 +1,16 @@
+version: 2
+
+seeds:
+  - name: market_segment_mappings
+    description: "Business mapping for retail market segments."
+    columns:
+      - name: MARKET_SEGMENT
+        data_tests:
+          - not_null
+          - unique
+
+      - name: business_category
+        data_tests:
+          - not_null
+          
+          
