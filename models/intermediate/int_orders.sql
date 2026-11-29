@@ -1,3 +1,4 @@
+--added a new line to test the changes
 {{config(materialized='incremental',
 incremental_strategy='merge',
 unique_key='order_id')}}
